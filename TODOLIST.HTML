@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>I FORMS IN HTML+JS</title>
+
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        max-width: 720px;
+        margin: 20px auto;
+        padding: 0 16px;
+        line-height: 1.4;
+      }
+
+      header h1 {
+        margin: 0 0 12px 0;
+        font-size: 1.4rem;
+      }
+      .input-margin {
+        margin: 0.5em 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      label {
+        min-width: 140px;
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="date"] {
+        padding: 8px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #888;
+        background: #f5f5f5;
+        cursor: pointer;
+      }
+
+      /* area task */
+      #tasks-area {
+        margin-top: 18px;
+      }
+      #day-title {
+        margin: 8px 0 12px 0;
+        font-size: 1.1rem;
+        color: #222;
+      }
+      ul#task-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li.task-item {
+        border: 1px solid #e0e0e0;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .task-block {
+        flex: 1;
+      }
+      .task-meta {
+        font-size: 0.85rem;
+        color: #666;
+      }
+      .small {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>MANIPOLAZIONE DEI FORM IN JS</h1>
+      <p class="small">Compila tutti i campi</p>
+    </header>
+
+    <main>
+      <!-- SEZIONE 1: input giorno (visibile all'avvio). autofocus per posizionare subito il cursore qui -->
+      <section id="day-section">
+        <form id="day-form" action="#" label="Imposta giorno">
+          <div class="input-margin">
+            <label for="day-input">Data odierna</label>
+            <!-- tipo text per permettere di scrivere "Lunedì 6 Ottobre" o una parola -->
+            <input
+              id="day-input"
+              name="day"
+              type="text"
+              placeholder="Es. Lunedì 6 ottobre"
+              autofocus
+              required
+            />
+            <!-- questo bottone sarà gestito dal JS per "salvare" il giorno e mostrarlo come titolo -->
+            <button type="button" id="set-day-btn">Imposta giorno</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SEZIONE 2: area task - qui verrà mostrato il giorno e le task inserite -->
+      <section id="tasks-area" label="Area task">
+        <!-- FORM PRINCIPALE per aggiungere la "task" con 2 campi: mattina e pomeriggio -->
+        <form id="task-form" action="#" label="Aggiungi attività giornaliera">
+          <div class="input-margin">
+            <label for="morning-input">Mattina — Lezione da affrontare</label>
+            <input
+              id="morning-input"
+              name="morning"
+              type="text"
+              placeholder="Es. JS DOM / CSS"
+              required
+              maxlength="120"
+            />
+          </div>
+
+          <div class="input-margin">
+            <label for="afternoon-input">Pomeriggio — Esercizio da fare</label>
+            <input
+              id="afternoon-input"
+              name="afternoon"
+              type="text"
+              placeholder="Es. JS o creare calendari"
+              required
+              maxlength="120"
+            />
+          </div>
+
+          <div class="input-margin">
+            <button type="submit" id="add-task-btn">Aggiungi</button>
+
+            <button type="button" id="clear-form-btn">Pulisci</button>
+          </div>
+        </form>
+        <!-- Titolo: sarà modificato dal JS (inizialmente invita a impostare il giorno) -->
+        <h2 id="day-title">— Inserisci il giorno sopra per iniziare —</h2>
+        <ul id="task-list"></ul>
+      </section>
+    </main>
+    <script src="./todolist.js"></script>
+  </body>
+</html>
